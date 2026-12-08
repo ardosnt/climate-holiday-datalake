@@ -21,14 +21,27 @@ def coletar_feriados(ano: int):
         if not {"date", "name", "type"}.issubset(feriado):
             raise ValueError("Campos obrigatórios ausentes")
 
-    return response.json()
+    return {
+        "fonte": "brasilapi",
+        "ano": ano,
+        "url_origem": url,
+        "conteudo": response.content,
+        "quantidade_registros": len(dados),
+        "tamanho_bytes": len(response.content)
+    }
 
 
 if __name__ == "__main__":
 
     resultado = coletar_feriados(2025)
 
-    print(resultado)
+    print("Fonte:", resultado["fonte"])
+    print("Ano:", resultado["ano"])
+    print("URL:", resultado["url_origem"])
+    print("Registros:", resultado["quantidade_registros"])
+    print("Tamanho:", resultado["tamanho_bytes"], "bytes")
+    print("Conteúdo:", resultado["conteudo"].decode("utf-8"))
+
 
 
 
