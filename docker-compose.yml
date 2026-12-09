@@ -54,6 +54,40 @@ services:
       - rustfs-data:/data
     restart: always
 
+  rustfs-init:
+    build: .
+    environment:
+      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY}
+      AWS_ENDPOINT_URL: http://rustfs:9000
+      AWS_DEFAULT_REGION: us-east-1
+    depends_on:
+      - rustfs
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        python3 -c '
+        import os, time, boto3
+        from botocore.exceptions import ClientError
+
+        s3 = boto3.client("s3", endpoint_url=os.environ["AWS_ENDPOINT_URL"])
+        for _ in range(15):
+            try:
+                s3.list_buckets()
+                break
+            except Exception:
+                time.sleep(2)
+
+        for bucket in ["bronze", "silver", "gold"]:
+            try:
+                s3.head_bucket(Bucket=bucket)
+                print(f"Bucket {bucket} ja existe.")
+            except ClientError:
+                s3.create_bucket(Bucket=bucket)
+                print(f"Bucket {bucket} criado com sucesso.")
+        '
+
   airflow-init:
     <<: *airflow-common
     entrypoint: /bin/bash
