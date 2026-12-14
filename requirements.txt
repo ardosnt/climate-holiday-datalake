@@ -3,5 +3,6 @@ pandas
 pyarrow
 requests
 psycopg2-binary
-duckdb
 python-dotenv
+pg8000
+duckdb
