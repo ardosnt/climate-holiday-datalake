@@ -1,15 +1,18 @@
-x-airflow-common:
-  &airflow-common
+x-airflow-common: &airflow-common
   build: .
-  environment:
-    &airflow-common-env
+  environment: &airflow-common-env
+    METADATA_DB_HOST: postgres
+    METADATA_DB_PORT: "5432"
+    METADATA_DB_NAME: datalake_metadata
+    POSTGRES_USER: ${POSTGRES_USER}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/${POSTGRES_DB}
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session'
-    PYTHONPATH: /opt/airflow/src
+    PYTHONPATH: /opt/airflow
     AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY}
     AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY}
     AWS_ENDPOINT_URL: http://rustfs:9000
