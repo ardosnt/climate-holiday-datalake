@@ -1,5 +1,10 @@
 # Climate Holiday Data Lake
 
+- A API gratuita do Open-Meteo possui limites de utilização.
+  Execuções consecutivas do pipeline podem resultar no erro
+  HTTP 429 (Too Many Requests). Nesse caso, deve-se aguardar
+  a renovação da cota antes de reexecutar a tarefa.
+
 ## 1. Sobre o projeto
 
 O Climate Holiday Data Lake é um projeto de Engenharia de Dados que integra informações sobre feriados nacionais brasileiros e condições meteorológicas históricas.
