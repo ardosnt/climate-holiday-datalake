@@ -50,12 +50,6 @@ def task_ingest_openmeteo(**context):
     logger.info("Ingestao Open-Meteo finalizada.")
 
 
-def task_transform_bronze(**context):
-    logger.info("Processando camada Bronze...")
-    # from transformations.bronze import run
-    # run()
-    logger.info("Camada Bronze finalizada.")
-
 
 def task_transform_silver(**context):
     logger.info("Processando camada Silver...")
@@ -91,11 +85,6 @@ with DAG(
         python_callable=task_ingest_openmeteo,
     )
 
-    transform_bronze = PythonOperator(
-        task_id="transform_bronze",
-        python_callable=task_transform_bronze,
-    )
-
     transform_silver = PythonOperator(
         task_id="transform_silver",
         python_callable=task_transform_silver,
@@ -106,4 +95,4 @@ with DAG(
         python_callable=task_transform_gold,
     )
 
-    [ingest_brasilapi, ingest_openmeteo] >> transform_bronze >> transform_silver >> transform_gold
+    [ingest_brasilapi, ingest_openmeteo] >> transform_silver >> transform_gold
