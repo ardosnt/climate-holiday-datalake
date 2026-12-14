@@ -136,7 +136,7 @@ def montar_calendario(con) -> int:
                 grupo,
                 COUNT(*)                                 AS dias_folga,
                 BOOL_OR(eh_feriado)                      AS tem_feriado,
-                string_agg(DISTINCT nome_feriado, ' / ') AS nomes
+                string_agg(DISTINCT nome_feriado, ' / ' ORDER BY nome_feriado) AS nomes
             FROM ilhas
             WHERE eh_folga
             GROUP BY grupo
