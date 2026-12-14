@@ -77,7 +77,7 @@ with DAG(
     description="Orquestracao da pipeline medalhao (Ingestao/Bronze -> Silver -> Gold)",
     default_args=default_args,
     start_date=datetime(2026, 1, 1),
-    schedule="@daily",
+    schedule=None,
     catchup=False,
     tags=["datalake", "climate", "holidays", "medallion"],
 ) as dag:
